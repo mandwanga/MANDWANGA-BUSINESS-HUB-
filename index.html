@@ -25,6 +25,10 @@ canvas.sig{width:100%;height:130px;border:2px dashed #999;border-radius:14px;bac
 .profileTop{background:linear-gradient(160deg,#065F46,#043D2A);color:#fff;text-align:center;padding:26px 16px 70px;border-radius:0 0 36px 36px}
 .dark{background:#0A0A0A;color:#fff;min-height:100vh}.dark .card{background:#171717;color:#fff}
 .orange{background:linear-gradient(135deg,#FF7A00,#D94F00);color:#fff;border-radius:20px;padding:18px}
+@media(min-width:900px){.wrap{max-width:1100px}.grid{grid-template-columns:repeat(4,1fr)}
+#cover>*{max-width:520px;margin-left:auto;margin-right:auto}
+.bot{max-width:1100px;margin:auto;left:50%;transform:translateX(-50%);border-radius:20px 20px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.12)}
+.card img{max-height:220px}}
 </style></head><body>
 <div id="sideOverlay" onclick="closeSidebar()"></div>
 <aside id="sidebar"><button onclick="closeSidebar()" style="float:right">✕</button>
@@ -190,7 +194,8 @@ let db=Object.assign({},def,JSON.parse(localStorage.getItem("mandwanga_lock")||"
 let editProd=-1,tmp={},cloudReady=false,lastCloud="";
 function cloudData(){let c=JSON.parse(JSON.stringify(db));delete c.session;delete c.cart;return JSON.stringify(c)}
 async function cloudPush(){if(!cloudReady)return;let s=cloudData();if(s===lastCloud)return;lastCloud=s;
-try{let r=await fetch(CLOUD,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({data:s})});
+let payload={};payload.data=s;
+try{let r=await fetch(CLOUD,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
 $("cloudStatus").textContent=r.ok?"☁️ Cloud imeunganishwa ✅":"☁️ Cloud: angalia Rules"}catch(e){$("cloudStatus").textContent="☁️ Cloud haijaunganishwa"}}
 async function cloudPull(first){try{let r=await fetch(CLOUD),d=await r.json();
 if(d&&d.data&&d.data!==lastCloud){lastCloud=d.data;let ses=db.session,cart=db.cart;
