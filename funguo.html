@@ -1,1 +1,17 @@
-
+<!DOCTYPE html><html><body style="font-family:Arial;padding:20px">
+<h2>🔑 Funguo za MandwangaHub</h2>
+<button onclick="tengeneza()" style="padding:16px;font-size:18px">Tengeneza Funguo</button>
+<p><b>PUBLIC KEY:</b></p><textarea id="pub" rows="4" style="width:100%"></textarea>
+<p><b>PRIVATE KEY (siri, usiishare):</b></p><textarea id="priv" rows="4" style="width:100%"></textarea>
+<script>
+async function tengeneza(){
+  const k = await crypto.subtle.generateKey(
+    {name:"ECDH", namedCurve:"P-256"}, true, ["deriveBits"]);
+  const raw = await crypto.subtle.exportKey("raw", k.publicKey);
+  const jwk = await crypto.subtle.exportKey("jwk", k.privateKey);
+  const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b)))
+    .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  document.getElementById("pub").value = b64(raw);
+  document.getElementById("priv").value = jwk.d;
+}
+</script></body></html>
