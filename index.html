@@ -221,7 +221,7 @@ table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #
 <button id="kikapuBtn" onclick="onyesha('kikapuPage')" style="display:none">🛒 Kikapu (0)</button>
 <nav class="bottomNav"><div class="row">
 <button onclick="ficha()">🏠<small>Nyumbani</small></button><button onclick="onyesha('biasharaZotePage')">🏪<small>Biashara</small></button>
-<button class="plus" onclick="onyesha('wekaPage')">+</button><button onclick="onyesha('bidhaaPage')">📦<small>Stock</small></button>
+<button class="plus" onclick="onyesha('wekaPage')">+</button><button onclick="anzishaWeka()">📦<small>Stock</small></button>
 <button onclick="onyesha('kikapuPage')">🛒<small>Kikapu</small></button></div></nav></div><script>
 const sb=supabase.createClient("https://ugswxkmiddlnwzqbsgxr.supabase.co","sb_publishable_n4_hKAKzNib1bwpyi3e6TA_LFnMXzDn");
 const $=id=>document.getElementById(id);
@@ -423,7 +423,7 @@ $("stockBidhaa").placeholder="Stock uliyonayo kwa "+k+", mfano: 50"}
 function kiwangoChaSasa(){return $("kiwangoBidhaa").value==="Nyingine"?
 ($("kiwangoNyingine").value.trim()||"Piece"):$("kiwangoBidhaa").value}
 function anzishaWeka(){haririId=null;pichaData="";
-["jinaBidhaa","beiBidhaa","beiKununua","stockBidhaa","kategoriaBidhaa","pichaBidhaa"].forEach(id=>$(id).value="");
+["jinaBidhaa","beiBidhaa","beiKununua","stockBidhaa","pichaBidhaa"].forEach(id=>$(id).value="");
 $("kiwangoBidhaa").value="Piece";badiliKiwango();$("preview").style.display="none";onyesha("wekaPage")}
 function somaPicha(e){const f=e.target.files[0];if(!f)return;
 const img=new Image();img.onload=()=>{const c=document.createElement("canvas");
