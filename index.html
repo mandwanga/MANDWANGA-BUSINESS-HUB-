@@ -783,7 +783,7 @@ if(r.error)return alert(r.error.message);
 alert("✅ Ripoti imetumwa");await pakiaData()}async function futaBiashara(id){const b=biasharaZote.find(x=>x.id===id);
 if(!confirm("Futa biashara "+(b?b.name:"")+" na bidhaa zake zote?"))return;
 if(!confirm("Una uhakika kabisa? Haitarudi."))return;
-for(const t of["products","orders","sales","expenses","employees","reports"])
+for(const t of["products","orders","sales","expenses","employees","reports","salary_payments"])
 await sb.from(t).delete().eq("business_id",id);
 const r=await sb.from("businesses").delete().eq("id",id);
 if(r.error)return alert(r.error.message);
