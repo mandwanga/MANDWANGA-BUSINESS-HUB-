@@ -702,7 +702,7 @@ $("kuhusu").value=biasharaYangu.about||"";if(biasharaYangu.type)$("ainaBiashara"
 $("orodhaBiasharaZangu").innerHTML="<h4>Biashara Zako ("+biasharaZangu.length+")</h4>"+
 biasharaZangu.map(b=>`<div class="biasharaCard ${biasharaYangu&&b.id===biasharaYangu.id?"yaKwangu":""}">
 <b>🏪 ${esc(b.name)}</b><p>${esc(b.type||"")} • ${esc(b.location||"")}</p>
-<button onclick="chaguaBiashara('${b.id}')">Fanyia Kazi Hii</button></div>`).join("");
+<button onclick="chaguaBiashara('${b.id}')">Fanyia Kazi Hii</button><button class="futa" onclick="futaBiashara('${b.id}')">🗑️ Futa Biashara</button> </div>`).join("");
 if(mtumiaji.email===ADMIN_EMAIL){
 $("adminMuhtasari").textContent="Biashara "+biasharaZote.length+" • Bidhaa "+bidhaaZote.length+" • Oda "+odaZote.length;
 $("orodhaAdminBiashara").innerHTML="<h4>Biashara Zote</h4>"+biasharaZote.map(kadiBiashara).join("");
@@ -780,7 +780,15 @@ const r=await sb.from("reports").insert({business_id:biasharaYangu.id,
 to_role:$("ripotiKwa").value,title:$("ripotiKichwa").value.trim(),
 message:$("ripotiUjumbe").value.trim(),from_email:mtumiaji.email});
 if(r.error)return alert(r.error.message);
-alert("✅ Ripoti imetumwa");await pakiaData()}
+alert("✅ Ripoti imetumwa");await pakiaData()}async function futaBiashara(id){const b=biasharaZote.find(x=>x.id===id);
+if(!confirm("Futa biashara "+(b?b.name:"")+" na bidhaa zake zote?"))return;
+if(!confirm("Una uhakika kabisa? Haitarudi."))return;
+for(const t of["products","orders","sales","expenses","employees","reports"])
+await sb.from(t).delete().eq("business_id",id);
+const r=await sb.from("businesses").delete().eq("id",id);
+if(r.error)return alert(r.error.message);
+localStorage.removeItem("biasharaId_"+mtumiaji.email);
+alert("✅ Biashara imefutwa");await pakiaData();ficha()}
 (async()=>{const r=await sb.auth.getSession();
 if(r.data.session){mtumiaji=r.data.session.user;await baadaYaKuingia()}})();
 </script></body></html>
