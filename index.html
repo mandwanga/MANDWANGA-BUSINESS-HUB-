@@ -192,7 +192,7 @@ table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #
 <option>Pakiti</option><option>Boksi</option><option>Gunia</option><option>Kiroba</option>
 <option>Mita</option><option>Nusu Kilo</option><option>Robo Kilo</option><option>Nyingine</option></select>
 <input id="kiwangoNyingine" placeholder="Andika kiwango chako" style="display:none">
-<input id="beiBidhaa" type="number" placeholder="Bei kwa Piece">
+<input id="beiBidhaa" type="number" placeholder="Bei kwa Piece"><input id="beiKununua" type="number" placeholder="Bei ya kununua">
 <input id="stockBidhaa" type="number" step="any" placeholder="Stock uliyonayo, mfano: 50">
 <textarea id="maelezoBidhaa" placeholder="Maelezo"></textarea>
 <input type="file" accept="image/*" onchange="somaPicha(event)"><img id="preview">
@@ -423,7 +423,7 @@ $("stockBidhaa").placeholder="Stock uliyonayo kwa "+k+", mfano: 50"}
 function kiwangoChaSasa(){return $("kiwangoBidhaa").value==="Nyingine"?
 ($("kiwangoNyingine").value.trim()||"Piece"):$("kiwangoBidhaa").value}
 function anzishaWeka(){haririId=null;pichaData="";
-["jinaBidhaa","beiBidhaa","stockBidhaa","maelezoBidhaa","kiwangoNyingine"].forEach(id=>$(id).value="");
+["jinaBidhaa","beiBidhaa","beiKununua","stockBidhaa","kategoriaBidhaa","pichaBidhaa"].forEach(id=>$(id).value="");
 $("kiwangoBidhaa").value="Piece";badiliKiwango();$("preview").style.display="none";onyesha("wekaPage")}
 function somaPicha(e){const f=e.target.files[0];if(!f)return;
 const img=new Image();img.onload=()=>{const c=document.createElement("canvas");
@@ -434,7 +434,7 @@ $("preview").src=pichaData;$("preview").style.display="block"};
 img.src=URL.createObjectURL(f)}
 async function hifadhiBidhaa(){if(!biasharaYangu)return alert("Tengeneza biashara kwanza");
 const row={business_id:biasharaYangu.id,name:$("jinaBidhaa").value.trim(),
-price:Number($("beiBidhaa").value),unit:kiwangoChaSasa(),
+price:Number($("beiBidhaa").value),cost_price:Number($("beiKununua").value||0),unit:kiwangoChaSasa(),
 stock:Number($("stockBidhaa").value||0),description:$("maelezoBidhaa").value.trim()};
 if(pichaData)row.image=pichaData;
 if(!row.name||!row.price)return alert("Weka jina na bei");
@@ -450,7 +450,7 @@ haririId=id;pichaData=p.image||"";$("jinaBidhaa").value=p.name;
 const viwango=["Piece","Kilo","Lita","Dazani","Pakiti","Boksi","Gunia","Kiroba","Mita","Nusu Kilo","Robo Kilo"];
 if(viwango.includes(p.unit)){$("kiwangoBidhaa").value=p.unit;$("kiwangoNyingine").value=""}
 else{$("kiwangoBidhaa").value="Nyingine";$("kiwangoNyingine").value=p.unit||""}
-badiliKiwango();$("beiBidhaa").value=p.price;$("stockBidhaa").value=p.stock||0;
+badiliKiwango();$("beiBidhaa").value=p.price;$("beiKununua").value=p.cost_price||"";$("stockBidhaa").value=p.stock||0;
 $("maelezoBidhaa").value=p.description||"";
 if(p.image){$("preview").src=p.image;$("preview").style.display="block"}onyesha("wekaPage")}
 async function futaBidhaa(id){if(!confirm("Futa bidhaa hii?"))return;
