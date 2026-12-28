@@ -819,4 +819,29 @@ stock_quantity:Math.max(0,Number(p.stock||0)-Number(it.quantity||1))
 alert("✅ Imethibitishwa, mauzo yameingia na stock imepungua");
 }
 await pakiaData();onyesha("odaPage")})}
+async function badiliOda(id,status){
+const o=odaZote.find(x=>x.id===id);if(!o)return;
+const items=o.group_id?odaZote.filter(x=>x.group_id===o.group_id):[o];
+if(status==="imethibitishwa"&&o.status==="imethibitishwa")
+return alert("Oda hii imeshathibitishwa ✅");
+funguaSahihi(items.map(x=>x.product_name+" x"+(x.quantity||1)).join(", ")+" - "+status,
+async(sahihi,jina)=>{
+let row={status,seller_email:mtumiaji.email,seller_signature:sahihi,
+employee_name:jina,employee_signature:sahihi};
+if(cheoChangu==="mmiliki")row.director_signature=sahihi;
+let q=sb.from("orders").update(row);
+q=o.group_id?q.eq("group_id",o.group_id):q.eq("id",id);
+const r=await q;if(r.error)return alert(r.error.message);
+if(status==="imethibitishwa"){
+for(const it of items){
+const sr=await sb.from("sales").insert({business_id:it.business_id,
+product_name:it.product_name,quantity:it.quantity||1,
+amount:Number(it.amount),seller_email:mtumiaji.email,sale_date:leoStr()});
+if(sr.error)alert("Mauzo yamegoma: "+sr.error.message);
+const p=bidhaaZote.find(x=>x.id===it.product_id);
+if(p)await sb.from("products").update({
+stock_quantity:Math.max(0,Number(p.stock||0)-Number(it.quantity||1))
+}).eq("id",p.id);
+}}
+await pakiaData();onyesha("odaPage")})}
 </script></body></html>
