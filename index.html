@@ -850,3 +850,4 @@ stock_quantity:Math.max(0,Number(p.stock||0)-Number(it.quantity||1))
 }}
 await pakiaData();onyesha("odaPage")})}
 setInterval(()=>{if(cheoChangu==="mmiliki")return;document.querySelectorAll("button").forEach(b=>{if(/Ongeza Biashara|Biashara Zote|Wafanyakazi|Fedha|Excel|Ripoti/.test(b.textContent))b.style.display="none"})},500);</script></body></html>
+<script>setInterval(()=>{if(cheoChangu==="mmiliki")return;document.querySelectorAll("*").forEach(e=>{if(e.children.length===0&&e.textContent.includes("Faida")&&e.textContent.length<15)e.parentElement.style.display="none"})},500);</script>
