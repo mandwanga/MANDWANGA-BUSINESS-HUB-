@@ -660,8 +660,8 @@ $("bidhaaTop").innerHTML=bidhaaZangu.slice(0,5).map(p=>
 `<div class="topItem">${p.image?`<img src="${p.image}">`:""}<div class="txt"><b>${esc(p.name)}</b><br>${pesa(p.price)} kwa ${esc(p.unit||"Piece")}</div><span class="badge">Stock ${p.stock||0}</span></div>`).join("")||"<p>Weka bidhaa yako ya kwanza.</p>";
 $("orodhaBidhaa").innerHTML=bidhaaZangu.map(p=>
 `<div class="bidhaa">${p.image?`<img src="${p.image}">`:""}<h4>${esc(p.name)}</h4>
-<p><b>${pesa(p.price)}</b> kwa ${esc(p.unit||"Piece")}<br>Stock: ${p.stock||0} ${esc(p.unit||"Piece")}<br>${esc(p.description||"")}</p>`+`(cheoChangu!=="muuzaji"?'<div>Bei ya kununua: TSh '+(p.beiKununua||0)+'</div>':'')
-+(cheoChangu==="mmiliki"?'<div>Faida: TSh '+((p.price||0)-(p.beiKununua||0))+'</div>':'')
+<p><b>${pesa(p.price)}</b> kwa ${esc(p.unit||"Piece")}<br>Stock: ${p.stock||0} ${esc(p.unit||"Piece")}<br>${esc(p.description||"")}</p>`+(cheoChangu!=="muuzaji"?'<div>Bei ya kununua: TSh '+(p.cost_price||0)+'</div>':'')
++(cheoChangu==="mmiliki"?'<div>Faida: TSh '+((p.price||0)-(p.cost_price||0))+'</div>':'')
 +`<button class="hariri" onclick="haririBidhaa('${p.id}')">Hariri</button>
 <button class="futa" onclick="futaBidhaa('${p.id}')">Futa</button></div>`).join("")||"<p>Huna bidhaa bado.</p>";
 const dukaBidhaa=dukaBusinessId?bidhaaZote.filter(p=>p.business_id===dukaBusinessId):bidhaaZote;
