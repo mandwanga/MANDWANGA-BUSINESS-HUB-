@@ -708,7 +708,7 @@ biasharaZangu.map(b=>`<div class="biasharaCard ${biasharaYangu&&b.id===biasharaY
 <button onclick="chaguaBiashara('${b.id}')">Fanyia Kazi Hii</button><button class="futa" onclick="futaBiashara('${b.id}')">🗑️ Futa Biashara</button> </div>`).join("");
 if(mtumiaji.email===ADMIN_EMAIL){
 $("adminMuhtasari").textContent="Biashara "+biasharaZote.length+" • Bidhaa "+bidhaaZote.length+" • Oda "+odaZote.length;let watumiaji=[...new Set(biasharaZote.map(b=>b.owner_email||"Hana email"))];$("orodhaAdminWatumiaji").innerHTML=watumiaji.map(e=>{let bs=biasharaZote.filter(b=>(b.owner_email||"Hana email")===e);return `<div class="kadi"><b>👤 ${e}</b>`+bs.map(b=>{let ps=bidhaaZote.filter(p=>p.business_id===b.id);return `<div>🏪 <b>${b.name}</b> (${ps.length} bidhaa)<br>`+(ps.map(p=>"• "+p.name+" - TZS "+Number(p.price).toLocaleString()).join("<br>")||"Hana bidhaa")+"</div>"}).join("")+"</div>"}).join("")||"Hakuna watumiaji";
-$("orodhaAdminBiashara").innerHTML="<h4>Biashara Zote</h4>"+biasharaZote.map(kadiBiashara).join("");
+$("orodhaAdminBiashara").innerHTML="<h4>Biashara Zote</h4>"+biasharaZote.map(b=>kadiBiashara(b)+'<button class="danger" onclick="futaBiashara(\''+b.id+'\')">🗑 Futa Biashara</button>').join("");
 $("orodhaAdminBidhaa").innerHTML="<h4>Bidhaa Zote</h4>"+bidhaaZote.map(p=>
 `<div class="bidhaa"><b>${esc(p.name)}</b><p>${pesa(p.price)} kwa ${esc(p.unit||"Piece")}</p>
 <button class="futa" onclick="futaBidhaa('${p.id}')">Futa</button></div>`).join("")}
