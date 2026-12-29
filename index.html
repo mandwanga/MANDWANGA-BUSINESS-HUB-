@@ -717,10 +717,14 @@ window.addEventListener("offline",()=>$("offline").style.display="block");
 window.addEventListener("online",()=>$("offline").style.display="none");
 jazaOnboarding();/* KUREKEBISHA DATABASE */
 async function baadaYaKuingia(){$("loginPage").style.display="none";
+
 const r=await sb.from("businesses").select("*").eq("owner_id",mtumiaji.id);
-if((!r.data||!r.data.length)&&!localStorage.getItem("onboarding_"+mtumiaji.email)){
-jazaOnboarding();$("onboarding").style.display="block";kwenda(1,true)}
-else await anzishaDashboard()}
+if(r.data&&r.data.length){await anzishaDashboard();return}
+const e=await sb.from("employees").select("*").eq("email",mtumiaji.email);
+if(e.data&&e.data.length&&!localStorage.getItem("inaundaBiasharaMpya")){await anzishaDashboard();return}
+jazaOnboarding();$("onboarding").style.display="block"}
+
+
 const pakiaDataYaZamani=pakiaData;
 pakiaData=async function(){await pakiaDataYaZamani();
 biasharaZote=biasharaZote.map(b=>({...b,type:b.business_type||b.type,
