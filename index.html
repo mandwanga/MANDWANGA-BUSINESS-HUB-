@@ -728,7 +728,7 @@ jazaOnboarding();$("onboarding").style.display="block"}
 const pakiaDataYaZamani=pakiaData;
 pakiaData=async function(){await pakiaDataYaZamani();
 biasharaZote=biasharaZote.map(b=>({...b,type:b.business_type||b.type,
-about:b.description||b.about,owner_email:b.owner_id===mtumiaji.id?mtumiaji.email:""}));
+about:b.description||b.about,owner_email:b.owner_id===mtumiaji.id?mtumiaji.email:"",owner_email:b.owner_email||""}));
 bidhaaZote=bidhaaZote.map(p=>({...p,stock:p.stock_quantity??p.stock,
 image:p.image_url||p.image}));
 ripotiZote=ripotiZote.map(r=>({...r,sender_email:r.from_email||r.sender_email}));
