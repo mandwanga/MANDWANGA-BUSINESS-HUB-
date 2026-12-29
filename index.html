@@ -717,7 +717,7 @@ window.addEventListener("offline",()=>$("offline").style.display="block");
 window.addEventListener("online",()=>$("offline").style.display="none");
 jazaOnboarding();/* KUREKEBISHA DATABASE */
 async function baadaYaKuingia(){$("loginPage").style.display="none";
-
+if(mtumiaji.email===ADMIN_EMAIL){await anzishaDashboard();return}
 const r=await sb.from("businesses").select("*").eq("owner_id",mtumiaji.id);
 if(r.data&&r.data.length){await anzishaDashboard();return}
 const e=await sb.from("employees").select("*").eq("email",mtumiaji.email);
