@@ -742,7 +742,7 @@ biasharaYangu=biasharaZangu.find(x=>x.id===saved)||biasharaZangu[0]||null;
 sasisha()};
 async function malizaOnboarding(){const jina=$("jinaBiasharaOnboarding").value.trim();
 if(!jina)return alert("Weka jina la biashara");
-const r=await sb.from("businesses").insert({owner_id:mtumiaji.id,name:jina,
+const r=await sb.from("businesses").insert({owner_id:mtumiaji.id,name:jina,owner_email:mtumiaji.email,
 business_type:ainaIliyochaguliwa||"Nyingine",
 whatsapp:$("simuOnboarding").value.trim(),location:$("mkoa").value,
 description:$("maelezoMafupi").value.trim()}).select().single();
@@ -754,7 +754,7 @@ async function hifadhiProfile(){const jina=$("jinaBiashara").value.trim();
 if(!jina)return alert("Weka jina la biashara");
 const row={name:jina,business_type:$("ainaBiashara").value,
 whatsapp:$("simu").value.trim(),location:$("mahali").value.trim(),
-description:$("kuhusu").value.trim(),owner_id:mtumiaji.id};
+description:$("kuhusu").value.trim(),owner_id:mtumiaji.id,owner_email:mtumiaji.email};
 let r;
 if(inaundaBiasharaMpya||!biasharaYangu){r=await sb.from("businesses").insert(row).select().single();
 if(!r.error)localStorage.setItem("biasharaId_"+mtumiaji.email,r.data.id)}
