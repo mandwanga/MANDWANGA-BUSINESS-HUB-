@@ -761,7 +761,7 @@ alert("✅ Biashara imehifadhiwa");await pakiaData();ficha()}
 async function hifadhiBidhaa(){if(!biasharaYangu)return alert("Tengeneza biashara kwanza");
 const row={business_id:biasharaYangu.id,name:$("jinaBidhaa").value.trim(),
 price:Number($("beiBidhaa").value),unit:kiwangoChaSasa(),
-stock_quantity:Number($("stockBidhaa").value||0),
+cost_price:Number($("beiKununua").value||0),stock_quantity:Number($("stockBidhaa").value||0),
 description:$("maelezoBidhaa").value.trim(),image_url:pichaData||""};
 if(!row.name||!row.price)return alert("Weka jina na bei");
 const r=haririId?await sb.from("products").update(row).eq("id",haririId)
