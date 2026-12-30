@@ -321,7 +321,7 @@ if(!jina)return alert("Weka jina la biashara");
 const row={owner_email:mtumiaji.email,name:jina,type:ainaIliyochaguliwa||"Nyingine",
 whatsapp:$("simuOnboarding").value.trim(),location:$("mkoa").value,
 about:$("maelezoMafupi").value.trim(),owner_name:$("jinaKamili").value.trim()};
-let r=await sb.from("businesses").insert(.insert({...row,imeidhinishwa:false}).select().single();
+let r=await sb.from("businesses").insert({...row,imeidhinishwa:false}).select().single();
 if(r.error){delete row.owner_name;r=await sb.from("businesses").insert({...row,imeidhinishwa:false}).select().single()}
 if(r.error)return alert(r.error.message);
 localStorage.setItem("onboarding_"+mtumiaji.email,"1");
