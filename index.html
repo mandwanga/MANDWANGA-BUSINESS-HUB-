@@ -345,8 +345,9 @@ $("adminBtn2").style.display=niAdmin?"block":"none";
 if("Notification"in window)$("pushHali").textContent=
 Notification.permission==="granted"?"🔔 Push Notification imewashwa ✅":"🔔 Push bado, bonyeza Washa Push Notification";
 await pakiaData();ficha();sikilizaLive()}
-async function pakiaData(){
-const [b,p,o,s,e,w,rp,ms]=await Promise.all([
+function hifadhiCache(){try{localStorage.setItem("cacheData",JSON.stringify({biasharaZote,bidhaaZote,odaZote,mauzoZote,matumiziZote,wafanyakaziZote,ripotiZote,mishaharaZote,biasharaZangu,biasharaYangu,cheoChangu}))}catch(e){}}
+function rejeshaCache(){try{const d=JSON.parse(localStorage.getItem("cacheData"));if(!d)return false;biasharaZote=d.biasharaZote||[];bidhaaZote=d.bidhaaZote||[];odaZote=d.odaZote||[];mauzoZote=d.mauzoZote||[];matumiziZote=d.matumiziZote||[];wafanyakaziZote=d.wafanyakaziZote||[];ripotiZote=d.ripotiZote||[];mishaharaZote=d.mishaharaZote||[];biasharaZangu=d.biasharaZangu||[];biasharaYangu=d.biasharaYangu||null;cheoChangu=d.cheoChangu||"mfanyakazi";return true}catch(e){return false}}async function pakiaData(){
+if(!navigator.onLine&&rejeshaCache()){sasisha();return}const [b,p,o,s,e,w,rp,ms]=await Promise.all([
 sb.from("businesses").select("*").order("created_at",{ascending:false}),
 sb.from("products").select("*").order("created_at",{ascending:false}),
 sb.from("orders").select("*").order("created_at",{ascending:false}),
@@ -365,7 +366,7 @@ const bsh=biasharaZote.find(x=>x.id===mf.business_id);if(bsh)biasharaZangu=[bsh]
 else cheoChangu="mmiliki";
 const saved=localStorage.getItem("biasharaId_"+mtumiaji.email);
 biasharaYangu=biasharaZangu.find(x=>x.id===saved)||biasharaZangu[0]||null;
-angaliaArifaMpya();sasisha()}
+hifadhiCache();angaliaArifaMpya();sasisha()}
 function angaliaArifaMpya(){if(!biasharaYangu)return;
 const odaZangu=odaZote.filter(o=>o.business_id===biasharaYangu.id);
 if(kwanzaPakia){odaZangu.forEach(o=>odaZilizojulikana.add(o.id));
